@@ -1,0 +1,14 @@
+{
+  "name": "@tokenizer-dp/cli",
+  "version": "0.1.0",
+  "private": true,
+  "bin": {
+    "tokenizer-dp": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "node ../../node_modules/typescript/bin/tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@tokenizer-dp/core": "0.1.0"
+  }
+}

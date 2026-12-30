@@ -1,0 +1,17 @@
+{
+  "name": "tokenizer-dp-inspector",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace @tokenizer-dp/core && npm run build --workspace @tokenizer-dp/cli && npm run build --workspace tokenizer-dp-inspector",
+    "test": "npm run test --workspace @tokenizer-dp/core"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "@types/vscode": "^1.100.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}

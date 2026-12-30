@@ -1,0 +1,59 @@
+{
+  "name": "tokenizer-dp-inspector",
+  "displayName": "Tokenizer & Subword DP Inspector",
+  "description": "Inspect greedy and Viterbi subword tokenization inside VS Code.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onCommand:tokenizerDp.inspectSelection",
+    "onCommand:tokenizerDp.compare",
+    "onCommand:tokenizerDp.loadVocabulary",
+    "onCommand:tokenizerDp.clearHighlights"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "tokenizerDp.inspectSelection", "title": "Tokenizer DP: Inspect Selection" },
+      { "command": "tokenizerDp.compare", "title": "Tokenizer DP: Compare Greedy vs Viterbi" },
+      { "command": "tokenizerDp.loadVocabulary", "title": "Tokenizer DP: Load Custom Vocab" },
+      { "command": "tokenizerDp.clearHighlights", "title": "Tokenizer DP: Clear Highlights" }
+    ],
+    "configuration": {
+      "title": "Tokenizer DP",
+      "properties": {
+        "tokenizerDp.vocabPath": {
+          "type": "string",
+          "default": "./examples/sample-vocab.json",
+          "description": "Path to a JSON vocabulary mapping pieces to log-probabilities."
+        },
+        "tokenizerDp.maxPieceLength": {
+          "type": "number",
+          "default": 20,
+          "minimum": 1,
+          "description": "Maximum piece length considered by the tokenizer."
+        },
+        "tokenizerDp.showLogProbInHover": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show each token's log-probability in its hover."
+        },
+        "tokenizerDp.highlightStyle": {
+          "type": "string",
+          "default": "subtle",
+          "enum": ["subtle", "strong"],
+          "description": "Intensity of inline token decorations."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node ../../node_modules/typescript/bin/tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@tokenizer-dp/core": "0.1.0"
+  }
+}
